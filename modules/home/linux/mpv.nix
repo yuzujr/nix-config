@@ -1,8 +1,10 @@
 { pkgs, dot, ... }:
 {
     xdg.configFile = {
+        "mpv/scripts/help.lua" = dot "mpv/scripts/help.lua";
         "mpv/scripts/nfo.lua" = dot "mpv/scripts/nfo.lua";
         "mpv/scripts/skip_intro.lua" = dot "mpv/scripts/skip_intro.lua";
+        "mpv/scripts/watch_history.lua" = dot "mpv/scripts/watch_history.lua";
     };
 
     programs.mpv = {
@@ -11,8 +13,6 @@
         scripts = with pkgs.mpvScripts; [
             autoload
             modernz
-            quality-menu
-            sponsorblock
             thumbfast
             mpris
         ];
@@ -22,6 +22,7 @@
             osc = false;
             osd-bar = false;
             save-position-on-quit = true;
+            save-watch-history = true;
             slang = "zh-CN,zh-Hans,zh";
             sub-auto = "fuzzy";
             demuxer-mkv-subtitle-preroll = true;
@@ -68,16 +69,13 @@
                 time_font_size = 14;
                 title_font_size = 20;
                 title_mbtn_left_command = "ignore";
+                title_mbtn_right_command = "script-binding watch_history/history";
                 truncate_title = true;
                 volumebar_match_seek_color = true;
                 window_controls = false;
             };
 
-            thumbfast = {
-                hwdec = true;
-                network = true;
-                quit_after_inactivity = 30;
-            };
+            thumbfast.network = true;
         };
     };
 }

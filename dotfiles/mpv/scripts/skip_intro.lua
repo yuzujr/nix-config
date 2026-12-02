@@ -497,18 +497,6 @@ local function jump_to_intro()
     mp.osd_message("已跳至片头结束点 → " .. format_time(intro), 3)
 end
 
-local function skip_to_next_episode()
-    local pl_pos = mp.get_property_number("playlist-pos", -1)
-    local pl_count = mp.get_property_number("playlist-count", 0)
-    if pl_pos >= 0 and pl_pos + 1 < pl_count then
-        outro_done = true
-        recompute_outro_trigger()
-        sync_watchers()
-        mp.osd_message("跳过片尾，进入下一集", 3)
-        mp.commandv("playlist-next", "force")
-    end
-end
-
 local function open_menu()
     if not current_dir then
         mp.osd_message("仅支持为本地视频目录设置片头/片尾跳过", 3)
@@ -536,12 +524,6 @@ local function open_menu()
 
     if has_intro and pos and pos < current_entry.intro - 1 then
         add_item("立即跳至片头结束点 (" .. format_time(current_entry.intro) .. ")", jump_to_intro)
-    end
-
-    local pl_pos = mp.get_property_number("playlist-pos", -1)
-    local pl_count = mp.get_property_number("playlist-count", 0)
-    if has_outro and pl_pos >= 0 and pl_pos + 1 < pl_count then
-        add_item("立即跳过片尾进入下一集", skip_to_next_episode)
     end
 
     if has_intro or has_outro then

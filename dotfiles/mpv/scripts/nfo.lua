@@ -176,17 +176,24 @@ local function load_nfo()
         path = utils.join_path(mp.get_property("working-directory", ""), path)
     end
 
+    local _, filename = utils.split_path(path)
+    local fallback_title = strip_extension(filename)
+    if fallback_title == "" then
+        fallback_title = filename
+    end
+
     local nfo_path = find_nfo(path)
     if not nfo_path then
+        mp.set_property("file-local-options/force-media-title", fallback_title)
         return
     end
     current = parse_nfo(nfo_path)
     if not current or not current.title or current.title == "" then
         current = nil
+        mp.set_property("file-local-options/force-media-title", fallback_title)
         return
     end
 
-    local _, filename = utils.split_path(path)
     local title = current.title
     local disc = disc_label(filename)
     if disc then
@@ -243,5 +250,5 @@ local function show_info()
 end
 
 mp.add_hook("on_load", 50, load_nfo)
-mp.add_key_binding("Ctrl+i", "nfo-info", show_info)
+mp.add_key_binding("Alt+i", "nfo-info", show_info)
 mp.register_script_message("show-info", show_info)
