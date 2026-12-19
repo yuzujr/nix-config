@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797677688,
-        "narHash": "sha256-5dgKE95IgalqQ7CeiUL0g8v1AdUktJlmXS++Z4t9KbY=",
+        "lastModified": 1797677982,
+        "narHash": "sha256-HhNn698XvNGG4l0aaoodLqlaoXVJakpN835O+8LuOo8=",
         "owner": "yuzujr",
         "repo": "ani2xcursor",
-        "rev": "31877714c548c1a42d928e5aa0c394c5d49603f7",
+        "rev": "6c73ff7222a6c3672d864e471e1d4d775d777993",
         "type": "github"
       },
       "original": {
