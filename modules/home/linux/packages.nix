@@ -68,6 +68,7 @@ let
         adw-gtk3
         kdePackages.breeze
         kdePackages.qt6ct
+        localPackages.kirby-cursor
         rose-pine-cursor
         nwg-look
         tela-circle-icon-theme

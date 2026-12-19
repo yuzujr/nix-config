@@ -20,8 +20,8 @@ debug {
 }
 
 cursor {
-    xcursor-theme "BreezeX-RosePineDawn-Linux"
-    xcursor-size 32
+    xcursor-theme "Kirby"
+    xcursor-size 48
     hide-after-inactive-ms 15000
 }
 
