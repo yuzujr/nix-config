@@ -17,6 +17,10 @@
         configFile = config.sops.secrets."network/mihomo".path;
     };
     # Mihomo's TUN mode can use asymmetric routing that conflicts with
-    # NixOS's default strict reverse-path filtering.
-    networking.firewall.checkReversePath = lib.mkDefault "loose";
+    # NixOS's default strict reverse-path filtering, and system/mixed TUN
+    # stacks loop TCP connections back through the Meta interface.
+    networking.firewall = {
+        checkReversePath = lib.mkDefault "loose";
+        trustedInterfaces = [ "Meta" ];
+    };
 }

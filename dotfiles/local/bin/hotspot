@@ -2,6 +2,9 @@
 set -euo pipefail
 
 CONN_NAME="${HOTSPOT_CONN:-Hotspot}"
+# 5GHz W52 low channel (36/40/44/48): no DFS radar wait on MT7922 and supported by HK/JP Switch.
+HOTSPOT_BAND="${HOTSPOT_BAND:-a}"
+HOTSPOT_CHANNEL="${HOTSPOT_CHANNEL:-44}"
 
 usage() {
     cat <<'EOF'
@@ -61,9 +64,14 @@ cmd_on() {
     if ! conn_exists; then
         echo "Error: NetworkManager connection '$CONN_NAME' not found." >&2
         echo "Create it once with:" >&2
-        echo "  nmcli device wifi hotspot ssid \"Switch2-AP\" password \"your-password\"" >&2
+        echo "  nmcli device wifi hotspot con-name \"$CONN_NAME\" band a channel 44 ssid \"Switch2-AP\" password \"your-password\"" >&2
         exit 1
     fi
+
+    nmcli connection modify "$CONN_NAME" \
+        802-11-wireless.band "$HOTSPOT_BAND" \
+        802-11-wireless.channel "$HOTSPOT_CHANNEL" \
+        802-11-wireless.powersave 2
 
     if is_active; then
         ensure_ip_forward
@@ -102,15 +110,18 @@ cmd_off() {
 }
 
 cmd_status() {
-    local dev ssid ip_fwd
+    local dev ssid ip_fwd band chan
     dev="$(wifi_device)"
     ip_fwd="$(cat /proc/sys/net/ipv4/ip_forward 2>/dev/null || echo unknown)"
 
     if is_active; then
         ssid="$(nmcli -g 802-11-wireless.ssid connection show "$CONN_NAME" 2>/dev/null || echo "$CONN_NAME")"
+        band="$(nmcli -t -f AP device show "${dev:-wlp3s0}" 2>/dev/null | awk -F: '/^AP\[1\]\.BAND:/ { print $2; exit }')"
+        chan="$(nmcli -t -f AP device show "${dev:-wlp3s0}" 2>/dev/null | awk -F: '/^AP\[1\]\.CHAN:/ { print $2; exit }')"
         echo "Status:      active ($CONN_NAME)"
         echo "SSID:        $ssid"
         echo "Interface:   ${dev:-unknown}"
+        echo "Band/Chan:   ${band:-unknown} (ch ${chan:-unknown})"
         echo "IP forward:  $ip_fwd"
         if [[ -n "$dev" ]]; then
             echo "Clients:"

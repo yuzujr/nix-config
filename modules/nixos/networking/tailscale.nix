@@ -1,10 +1,6 @@
 { vars, ... }:
 {
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
-        3080
-        3081
-        8188
-    ];
+    networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
     services.tailscale = {
         enable = true;
