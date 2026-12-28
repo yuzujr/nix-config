@@ -72,7 +72,7 @@ else
         case "${path#./}" in
             "$EXCLUDED") ;;
             *.nix) nix_files+=("$path") ;;
-            *.sh) shell_files+=("$path") ;;
+            *.sh | dotfiles/local/bin/[!.]*) shell_files+=("$path") ;;
             *.yml | *.yaml) workflow_files+=("$path") ;;
             *) ;;
         esac

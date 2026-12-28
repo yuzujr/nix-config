@@ -21,6 +21,6 @@ It checks Nix formatting, statix, deadnix, shellcheck, and actionlint. The forma
 - Use shared identity and path values from `vars` or Home Manager configuration instead of embedding host-specific paths in shared modules.
 - Keep package definitions in `packages/`; install-only platform packages belong in that platform's package module. Service executables should come from declared packages.
 - `dot` links files from `dotfiles/` into the working checkout, so edits to linked files take effect without a generation rebuild. The Gold Price services use packaged scripts from `dotfiles/local/bin`, so rebuild their package after changing those sources.
-- The flake's `secrets` input defaults to `secrets/placeholder` for evaluation. Check the local secret setup before attempting a real machine rebuild.
+- The flake's `secrets` input defaults to `secrets/placeholder` for evaluation. Real machine rebuilds must pass `--override-input secrets path:<secretsRoot>` (see `hosts/<name>/vars.nix`); never run a live system switch unless requested.
 
 Do not commit or push unless requested. A green lint run does not guarantee a host will boot.

@@ -1,6 +1,5 @@
 {
     ani2xcursor,
-    fetchurl,
     runCommand,
     unzip,
 }:
@@ -11,10 +10,7 @@ runCommand "kirby-cursor-1.1"
             unzip
         ];
 
-        src = fetchurl {
-            url = "https://github.com/hemu68998-cmyk/kirby-cursor/releases/download/v1/Kirby.zip";
-            hash = "sha256-fLbspx52YhXI9xLiFZ4Mzt56GeEZT2OEYTQFFZb9HGA=";
-        };
+        src = ./Kirby.zip;
 
         meta.description = "Kirby HiDPI animated pixel cursor theme converted via ani2xcursor";
     }

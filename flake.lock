@@ -207,11 +207,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797055968,
-        "narHash": "sha256-sbd302io5UqUJTDq8sPinp0NyFqmvkRR78AWNWBkPWY=",
+        "lastModified": 1798428400,
+        "narHash": "sha256-23ulDPNC5eH4XKK7W8oBSAxQStg9F0yLPSrFkvOvhd0=",
         "owner": "yuzujr",
         "repo": "nixloom",
-        "rev": "ea7363dacd7ec0d8bfaf36c2a2005cece15b5aed",
+        "rev": "866369a1b8e42ddd04b3f0815358fafe4d0a3fe2",
         "type": "github"
       },
       "original": {
